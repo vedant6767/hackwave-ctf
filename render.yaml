@@ -1,0 +1,39 @@
+services:
+  # ── Backend: Node.js Web Service ──────────────────────────────────────────
+  - type: web
+    name: hackwave-ctf-backend
+    runtime: node
+    rootDir: ctf-backend
+    buildCommand: npm install
+    startCommand: npm start
+    plan: free
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: FRONTEND_URL
+        # Update this after deploying the frontend
+        value: https://hackwave-ctf-frontend.onrender.com
+
+  # ── Frontend: Static Site ─────────────────────────────────────────────────
+  - type: web
+    name: hackwave-ctf-frontend
+    runtime: static
+    rootDir: ctf-frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    plan: free
+    envVars:
+      - key: VITE_API_URL
+        # Update this after deploying the backend
+        value: https://hackwave-ctf-backend.onrender.com/api
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

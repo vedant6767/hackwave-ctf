@@ -1,0 +1,11 @@
+{
+  "name": "hackwave-ctf",
+  "version": "1.0.0",
+  "description": "HackWave CTF Platform",
+  "private": true,
+  "scripts": {
+    "dev:backend":  "cd ctf-backend && npm run dev",
+    "dev:frontend": "cd ctf-frontend && npm run dev",
+    "build":        "cd ctf-frontend && npm run build"
+  }
+}

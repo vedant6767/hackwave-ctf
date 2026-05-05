@@ -1,0 +1,283 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --cyber-green: #00ff41;
+    --cyber-cyan: #00e5ff;
+    --cyber-pink: #ff006e;
+    --cyber-yellow: #ffd60a;
+    --cyber-purple: #7b2fff;
+    --bg-dark: #0a0a0f;
+    --bg-panel: #0d1117;
+    --bg-card: #111827;
+    --border-glow: rgba(0, 255, 65, 0.3);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: var(--bg-dark);
+    color: var(--cyber-green);
+    font-family: 'Share Tech Mono', monospace;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a0f;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--cyber-green);
+    border-radius: 3px;
+  }
+}
+
+/* Scanline overlay — GPU composited layer */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 255, 65, 0.012) 2px,
+    rgba(0, 255, 65, 0.012) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform; /* promote to own layer */
+}
+
+/* Glitch animation */
+@keyframes glitch {
+  0% { text-shadow: 2px 0 #ff006e, -2px 0 #00e5ff; }
+  20% { text-shadow: -2px 0 #ff006e, 2px 0 #00e5ff; }
+  40% { text-shadow: 2px 2px #ff006e, -2px -2px #00e5ff; }
+  60% { text-shadow: -2px 2px #ff006e, 2px -2px #00e5ff; }
+  80% { text-shadow: 2px -2px #ff006e, -2px 2px #00e5ff; }
+  100% { text-shadow: 2px 0 #ff006e, -2px 0 #00e5ff; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 4px var(--cyber-green); }
+  50% { box-shadow: 0 0 12px var(--cyber-green), 0 0 24px var(--cyber-green); }
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes matrix-rain {
+  0% { transform: translateY(-100%); opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+.glitch {
+  animation: glitch 0.3s infinite;
+}
+
+.blink {
+  animation: blink 1s step-end infinite;
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.terminal-text {
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.orbitron {
+  font-family: 'Orbitron', sans-serif;
+}
+
+/* Neon border */
+.neon-border {
+  border: 1px solid var(--cyber-green);
+  box-shadow: 0 0 5px var(--cyber-green), inset 0 0 5px rgba(0,255,65,0.05);
+}
+
+.neon-border-cyan {
+  border: 1px solid var(--cyber-cyan);
+  box-shadow: 0 0 5px var(--cyber-cyan), inset 0 0 5px rgba(0,229,255,0.05);
+}
+
+.neon-border-pink {
+  border: 1px solid var(--cyber-pink);
+  box-shadow: 0 0 5px var(--cyber-pink), inset 0 0 5px rgba(255,0,110,0.05);
+}
+
+.neon-border-yellow {
+  border: 1px solid var(--cyber-yellow);
+  box-shadow: 0 0 5px var(--cyber-yellow), inset 0 0 5px rgba(255,214,10,0.05);
+}
+
+.neon-border-purple {
+  border: 1px solid var(--cyber-purple);
+  box-shadow: 0 0 5px var(--cyber-purple), inset 0 0 5px rgba(123,47,255,0.05);
+}
+
+/* Terminal window */
+.terminal-window {
+  background: #0d1117;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.terminal-titlebar {
+  background: #1a1a2e;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.terminal-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+/* Code block */
+.code-block {
+  background: #050508;
+  border-left: 3px solid var(--cyber-green);
+  padding: 12px 16px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.85rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* Stage card hover */
+.stage-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  cursor: pointer;
+  will-change: transform;
+}
+
+.stage-card:hover:not(.locked) {
+  transform: translateY(-2px);
+}
+
+/* Progress bar */
+.progress-bar {
+  background: linear-gradient(90deg, var(--cyber-green), var(--cyber-cyan));
+  height: 4px;
+  border-radius: 2px;
+  transition: width 0.5s ease;
+}
+
+/* Button styles */
+.btn-cyber {
+  background: transparent;
+  border: 1px solid var(--cyber-green);
+  color: var(--cyber-green);
+  font-family: 'Share Tech Mono', monospace;
+  padding: 8px 20px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.85rem;
+}
+
+.btn-cyber:hover {
+  background: var(--cyber-green);
+  color: #0a0a0f;
+  box-shadow: 0 0 15px var(--cyber-green);
+}
+
+.btn-cyber-cyan {
+  border-color: var(--cyber-cyan);
+  color: var(--cyber-cyan);
+}
+
+.btn-cyber-cyan:hover {
+  background: var(--cyber-cyan);
+  color: #0a0a0f;
+  box-shadow: 0 0 15px var(--cyber-cyan);
+}
+
+.btn-cyber-pink {
+  border-color: var(--cyber-pink);
+  color: var(--cyber-pink);
+}
+
+.btn-cyber-pink:hover {
+  background: var(--cyber-pink);
+  color: #0a0a0f;
+  box-shadow: 0 0 15px var(--cyber-pink);
+}
+
+/* Input */
+.cyber-input {
+  background: #050508;
+  border: 1px solid var(--cyber-green);
+  color: var(--cyber-green);
+  font-family: 'Share Tech Mono', monospace;
+  padding: 10px 14px;
+  outline: none;
+  width: 100%;
+  font-size: 0.9rem;
+}
+
+.cyber-input:focus {
+  border-color: var(--cyber-cyan);
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
+}
+
+.cyber-input::placeholder {
+  color: rgba(0, 255, 65, 0.3);
+}
+
+/* Badge */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 0.7rem;
+  font-family: 'Share Tech Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 2px;
+}
+
+/* Locked overlay */
+.locked-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 15, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(2px);
+}
