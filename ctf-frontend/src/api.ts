@@ -1,4 +1,4 @@
-const BASE = import.meta.env.VITE_API_URL || 'https://hackwave-ctf-backend.onrender.com/api';
+const BASE = 'https://hackwave-ctf-backend.onrender.com/api';
 
 // Session token stored in memory (not localStorage — no leakage)
 let _token: string | null = null;
